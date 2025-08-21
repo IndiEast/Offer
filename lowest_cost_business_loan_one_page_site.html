@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lowest-Cost Business Loan — Hutch</title>
+  <meta name="description" content="I’ll find you the lowest-cost business loan in Canada — or you don’t pay me a dime. One application → every bank’s offer. Fast, easy, and transparent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0B1526;           /* near-black text */
+      --bg:#F7FAFC;            /* page background */
+      --brand:#0B5394;         /* deep blue */
+      --brand-2:#38761D;       /* green */
+      --accent:#FFD966;        /* gold */
+      --muted:#6B7280;         /* gray */
+      --card:#FFFFFF;          /* white */
+      --ring: rgba(11,83,148,.35);
+      --shadow: 0 10px 25px rgba(10,37,64,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg);}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    .hero{position:relative; overflow:hidden; border-radius:24px; background: linear-gradient(135deg, #0B5394 0%, #153e6e 40%, #1e3a5f 100%);}    
+    .hero-inner{padding:56px 32px; display:grid; grid-template-columns: 1.25fr 1fr; gap:28px; align-items:center;}
+    .hero h1{color:#fff; font-size:42px; line-height:1.08; margin:0 0 12px; letter-spacing:-0.01em}
+    .hero p.lead{color:#E6EEF8; font-size:18px; margin:0 0 16px}
+    .badge{display:inline-flex; align-items:center; gap:8px; background: rgba(255,255,255,.12); color:#fff; padding:8px 12px; border-radius:999px; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border:none; border-radius:12px; padding:14px 18px; font-weight:700; cursor:pointer; transition: transform .06s ease, box-shadow .2s ease; box-shadow: var(--shadow);}
+    .btn-primary{background:#fff; color:#0B5394}
+    .btn-primary:hover{transform: translateY(-1px)}
+    .btn-ghost{background:transparent; border:1.5px solid rgba(255,255,255,.5); color:#fff}
+    .hero-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); color:#fff; padding:18px; border-radius:16px}
+    .grid{display:grid; gap:18px}
+
+    .section{margin-top:44px}
+    .section h2{font-size:28px; margin:0 0 8px}
+    .sub{color:var(--muted); margin-top:0}
+
+    .cards{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
+    .card{grid-column: span 4; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; border:1px solid #eef1f5}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:6px 0 0; color:var(--muted)}
+    .tick{display:inline-flex; align-items:center; gap:8px; font-weight:600}
+    .tick svg{flex:0 0 auto}
+
+    .compare{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; border:1px solid #eef1f5}
+    .compare table{width:100%; border-collapse:separate; border-spacing:0}
+    .compare th, .compare td{padding:12px 10px; text-align:left}
+    .compare thead th{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#6b7280}
+    .compare tbody tr{background:#fff}
+    .compare tbody tr+tr td{border-top:1px solid #f0f2f6}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700}
+    .pill-good{background:#E6F4EA; color:#1e6e1e}
+    .pill-bad{background:#FDECEA; color:#8a2020}
+    .save{background:var(--accent); padding:10px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:10px; font-weight:800}
+
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+
+    .bonus{display:flex; align-items:flex-start; gap:12px; background:linear-gradient(180deg,#f9fffb, #eef8f0); border:1px solid #d8f0df; padding:14px; border-radius:14px}
+    .bonus strong{color:#215b17}
+    .badge-val{margin-left:auto; background:#dff3d7; color:#205c16; padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px}
+
+    .guarantees .item{background:linear-gradient(180deg,#f7f9ff,#edf3ff); border:1px solid #d7e6ff; padding:14px; border-radius:14px}
+
+    .how{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    .step{background:#fff; border:1px solid #eef1f5; border-radius:14px; padding:14px; box-shadow: var(--shadow)}
+    .step .num{width:28px;height:28px; display:inline-grid; place-items:center; border-radius:8px; background:var(--brand); color:#fff; font-weight:800}
+
+    .faq details{background:#fff;border:1px solid #eef1f5; border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+    .faq summary{cursor:pointer; font-weight:700}
+
+    .cta{background:linear-gradient(135deg, #0B5394 0%, #1c3c68 100%); color:#fff; border-radius:24px; padding:24px; display:grid; grid-template-columns:1.2fr 1fr; gap:20px; align-items:center}
+    .cta .box{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); padding:16px; border-radius:16px}
+    .cta label{font-size:12px; color:#dfe8f5}
+    .cta input, .cta textarea{width:100%; padding:12px 12px; border-radius:10px; border:1.5px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12); color:#fff}
+    .cta input::placeholder, .cta textarea::placeholder{color:#d1d8e3}
+
+    footer{color:#6b7280; font-size:12px; padding:20px 0 40px}
+
+    @media (max-width: 940px){
+      .hero-inner{grid-template-columns:1fr}
+      .card{grid-column: span 6}
+      .two{grid-template-columns:1fr}
+      .how{grid-template-columns:1fr 1fr}
+      .cta{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .card{grid-column: span 12}
+      .how{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Hutch — Commercial & Business Financing",
+    "areaServed": "CA",
+    "description": "Broker who shops every bank for lowest-cost business loans. Equipment, inventory, A/R, acquisition, and more.",
+    "serviceType": "Business financing broker"
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap hero" role="banner">
+    <div class="hero-inner">
+      <div>
+        <span class="badge" aria-label="Risk-free value">No-Risk • Fast • Transparent</span>
+        <h1>I’ll find you the <em>lowest‑cost</em> business loan in Canada — or you don’t pay me a dime.</h1>
+        <p class="lead">One application → every bank’s offer. I do the shopping, negotiating, and structuring so you save money, time, and hassle.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#get-started">Get Your Free Financing Efficiency Report</a>
+          <a class="btn btn-ghost" href="#comparison">See a real $9,500 interest savings example</a>
+        </div>
+        <div class="hero-card" style="margin-top:16px">
+          <div class="tick" role="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Best Rate Guarantee • Zero-Fee Promise • 24‑Hour Lender‑Ready
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="compare" id="comparison" aria-labelledby="comp-label">
+          <strong id="comp-label" style="display:block;margin-bottom:6px">Real Equipment Loan Comparison (Kubota)</strong>
+          <table aria-describedby="comp-desc">
+            <thead>
+              <tr>
+                <th>Offer</th>
+                <th>Rate</th>
+                <th>Monthly</th>
+                <th>Total Paid</th>
+                <th>Total Interest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dealer / Single Bank <span class="pill pill-bad">Original</span></td>
+                <td>7.99%</td>
+                <td>$1,631.62</td>
+                <td>$97,897.20</td>
+                <td>$17,897.20</td>
+              </tr>
+              <tr>
+                <td>Hutch (Shopped Market) <span class="pill pill-good">Improved</span></td>
+                <td>3.99%</td>
+                <td>$1,473.26</td>
+                <td>$88,395.60</td>
+                <td>$8,395.60</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="comp-desc" style="margin:12px 0 0; display:flex; align-items:center; gap:10px"><span class="save">You save $9,501.60 in interest</span> — same equipment, smarter financing.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <section class="section" aria-labelledby="why">
+      <h2 id="why">Why this is a no‑brainer for business owners</h2>
+      <p class="sub">High outcome × high certainty ÷ low time & effort. You get the broadest lender access and a done‑for‑you process.</p>
+      <div class="cards">
+        <article class="card" aria-label="One application">
+          <h3>One application → every bank</h3>
+          <p>Skip repeating paperwork. I present your file across lenders to surface the true best offer.</p>
+        </article>
+        <article class="card" aria-label="Fast turnarounds">
+          <h3>Fast turnarounds</h3>
+          <p>Most clients are lender‑ready in 24 hours; quotes follow quickly.</p>
+        </article>
+        <article class="card" aria-label="Transparent comparison">
+          <h3>Transparent comparison</h3>
+          <p>Side‑by‑side terms, total cost, and cash‑flow impact so you never overpay.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section two" aria-labelledby="bonuses">
+      <div>
+        <h2 id="bonuses">Bonuses (Stacked Value)</h2>
+        <div class="bonus">
+          <div>
+            <strong>Financing Efficiency Report</strong>
+            <p class="sub">Exact savings vs. bank‑direct, including payment and total‑cost comparisons.</p>
+          </div>
+          <span class="badge-val">$497 Value</span>
+        </div>
+        <div class="bonus" style="margin-top:12px">
+          <div>
+            <strong>24‑Hour Pre‑Approval Checklist</strong>
+            <p class="sub">Everything you need to be lender‑ready fast.</p>
+          </div>
+          <span class="badge-val">$197 Value</span>
+        </div>
+        <div class="bonus" style="margin-top:12px">
+          <div>
+            <strong>Cash Flow Maximizer Call</strong>
+            <p class="sub">Structure debt for lower payments without choking growth.</p>
+          </div>
+          <span class="badge-val">$997 Value</span>
+        </div>
+      </div>
+      <div>
+        <h2>Guarantees & Risk Reversal</h2>
+        <div class="guarantees grid">
+          <div class="item"><strong>Best Rate Guarantee</strong><p class="sub">If a bank beats me, I’ll still advise you free.</p></div>
+          <div class="item"><strong>Zero‑Fee Promise</strong><p class="sub">No payment unless your deal funds.</p></div>
+          <div class="item"><strong>24‑Hour Time‑Saver</strong><p class="sub">Not lender‑ready in 24 hours? I’ll send a $100 gift card.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <div class="how">
+        <div class="step"><span class="num" aria-hidden="true">1</span><h3>Apply once</h3><p class="sub">Five-minute intake; we collect docs once.</p></div>
+        <div class="step"><span class="num" aria-hidden="true">2</span><h3>I shop every bank</h3><p class="sub">Equipment, inventory, A/R, acquisition & more.</p></div>
+        <div class="step"><span class="num" aria-hidden="true">3</span><h3>Pick the winner</h3><p class="sub">You see apples‑to‑apples terms & total cost.</p></div>
+        <div class="step"><span class="num" aria-hidden="true">4</span><h3>Fund fast</h3><p class="sub">We quarterback closing so you can get back to business.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="faq grid" style="grid-template-columns:1fr 1fr; gap:12px">
+        <details open>
+          <summary>What kinds of financing can you secure?</summary>
+          <p>Equipment loans, inventory & operating lines, accounts receivable financing, acquisition loans, term loans, and more.</p>
+        </details>
+        <details>
+          <summary>Do you charge upfront fees?</summary>
+          <p>No. With the <em>Zero‑Fee Promise</em>, you only pay if your deal funds.</p>
+        </details>
+        <details>
+          <summary>How fast can we move?</summary>
+          <p>Most files are lender‑ready within 24 hours; quotes typically follow quickly depending on loan type and complexity.</p>
+        </details>
+        <details>
+          <summary>Can you work with my bank?</summary>
+          <p>Yes. If your bank can truly beat the market, I’ll tell you—and still advise you free.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta" id="get-started" aria-labelledby="cta">
+      <div>
+        <h2 id="cta" style="margin-top:0">Ready to see your savings?</h2>
+        <p class="sub" style="color:#dfe8f5">Claim your free <strong>Financing Efficiency Report</strong> and compare best‑in‑market offers side‑by‑side.</p>
+        <ul style="margin:0; padding-left:18px; line-height:1.8">
+          <li>One application → every bank’s offer</li>
+          <li>Transparent terms, total cost & cash‑flow impact</li>
+          <li>Best Rate Guarantee • Zero‑Fee Promise</li>
+        </ul>
+        <p style="margin-top:10px"><span class="pill pill-good">Limited: 5 new clients / month</span></p>
+        <div class="box" style="margin-top:14px">
+          <p style="margin:0">Prefer a printable? Download the one‑pager: 
+            <a href="Lowest_Cost_Business_Loan_Offer.pdf" download>Offer Sheet</a> • 
+            <a href="Lowest_Cost_Business_Loan_Offer_Infographic.pdf" download>Infographic</a>
+          </p>
+        </div>
+      </div>
+      <form class="box" method="post" action="mailto:hello@example.com" enctype="text/plain">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="company">Company</label>
+          <input id="company" name="company" placeholder="Acme Manufacturing" />
+        </div>
+        <div style="margin-top:12px">
+          <label for="need">What do you need financing for?</label>
+          <textarea id="need" name="need" rows="4" placeholder="Equipment, inventory, A/R, acquisition…"></textarea>
+        </div>
+        <div class="cta-row" style="margin-top:12px">
+          <button class="btn btn-primary" type="submit">Request My Free Report</button>
+          <a class="btn btn-ghost" href="tel:+1-555-555-5555" aria-label="Call Hutch">Or call now</a>
+        </div>
+        <p class="sub" style="margin-top:8px">By submitting, you agree we may contact you about financing options. No spam. Ever.</p>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="footnotes">
+      <h2 id="footnotes">Footnotes</h2>
+      <p class="sub">Savings example is based on a real equipment loan quote comparison (7.99% vs 3.99%). Your terms may vary by lender, credit, collateral, and market conditions.</p>
+    </section>
+  </main>
+
+  <footer class="wrap" role="contentinfo">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+      <span>© <span id="year"></span> Hutch — Commercial & Business Financing</span>
+      <span>
+        <a href="#get-started">Get Started</a> ·
+        <a href="#faq">FAQ</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
